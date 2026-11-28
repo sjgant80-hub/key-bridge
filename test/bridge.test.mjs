@@ -30,6 +30,8 @@ test('part: a subject goes to one part, from its name alone, about 60 / 10 / 30 
   assert.ok(counts.fit > 5700 && counts.fit < 6300, JSON.stringify(counts));
   assert.ok(counts.tune > 850 && counts.tune < 1150, JSON.stringify(counts));
   assert.ok(counts.eval > 2700 && counts.eval < 3300, JSON.stringify(counts));
+  // the edges: these subjects hash to 59, 60, 69 and 70 out of 100
+  assert.deepEqual(['subject 91', 'subject 113', 'subject 66', 'subject 27'].map(B.part), ['fit', 'tune', 'tune', 'eval']);
   // pinned, so the split cannot change without a test saying so (FNV-1a, 32 bits)
   assert.deepEqual(['France', 'Japan', 'Peru', 'Acme', 'Initech', '', 'é'].map(B.part), ['France', 'Japan', 'Peru', 'Acme', 'Initech', '', 'é'].map((s) => {
     let h = 0x811c9dc5; for (const b of Buffer.from(s, 'utf8')) h = Math.imul(h ^ b, 0x01000193) >>> 0; const k = h % 100; return k < 60 ? 'fit' : k < 70 ? 'tune' : 'eval';

@@ -40,6 +40,7 @@ test('fitPairs and scrambled: the fit part\'s facts, each paired with itself; th
   assert.deepEqual(P.scrambled([['a', 'a'], ['b', 'b'], ['c', 'c'], ['d', 'd']]), [['a', 'c'], ['b', 'd'], ['c', 'a'], ['d', 'b']]);
   assert.deepEqual(P.scrambled([['a', 'a'], ['b', 'b'], ['c', 'c']]), [['a', 'b'], ['b', 'c'], ['c', 'a']], 'no fact is ever paired with itself');
   assert.deepEqual([P.scrambled([['a', 'a']]), P.scrambled([])], [[], []], 'one pair cannot be scrambled');
+  assert.deepEqual(P.scrambled([['a', 'a'], ['b', 'b']]), [['a', 'b'], ['b', 'a']], 'two pairs swap');
   for (let n = 2; n < 40; n++) { const s = P.scrambled(Array.from({ length: n }, (_, i) => [`f${i}`, `f${i}`])); assert.ok(s.every(([d, r]) => d !== r), `n = ${n}`); assert.deepEqual(s.map(([, r]) => r).sort(), s.map(([d]) => d).sort()); }
   for (const x of HOSTILE) { assert.deepEqual(P.fitPairs(x, ALL), []); assert.deepEqual(P.fitPairs(FACTS, x), []); }
 });

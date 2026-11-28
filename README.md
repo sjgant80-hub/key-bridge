@@ -10,14 +10,19 @@ second, and see whether the second now gives the first one's answer.
 | --- | --- |
 | **sealing now** | nothing is measured yet: the six claims and their pass marks were written down first ([CLAIMS.md](CLAIMS.md)) |
 | **6** | claims, each ruled on by code from the recorded run |
-| **44 / 44** | planted bugs caught in the code that rules on the claims ([the record](data/gates.json)) |
+| **104 / 104** | planted bugs caught in the gated code: the claims, the rules of the run, the job plans and the genome cell ([the record](data/gates.json)) |
 | **11,089** | public facts the test draws on, each file pinned by its fingerprint ([the manifest](data/raw-manifest.json)) |
 
 ## Where it stands
 
 - **Written down:** the six claims and how each is counted, including the controls that could prove the test wrong
   (a scrambled map must NOT carry a fact across).
-- **Not built yet:** the code that reads a model's inner state, fits the map and makes the crossing.
+- **Built, not run (28 November 2026):** every choice that could bend a result is fixed in tested code before any
+  model runs: which facts are asked (2,634, from 12 relations), which subjects are held out (by a hash of the name:
+  1,555 facts fit the map, 262 tune it, 817 are held out), how a test is paired, how an answer is read, and how the
+  layer and the map's width are chosen ([src/bridge.mjs](src/bridge.mjs), [src/plan.mjs](src/plan.mjs), and the
+  dated notes in [CLAIMS.md](CLAIMS.md)). The model side ([bench/kb.py](bench/kb.py)) only runs models and fits the
+  map; on made-up numbers with a hidden rotation it recovers it to 6e-15.
 - **Not run yet:** no model has been run for this build. No result exists.
 - **Not read:** the plan for this build calls the idea "Plato's Key". The paper was not found, so none of its
   numbers is used and nothing here is compared with it.

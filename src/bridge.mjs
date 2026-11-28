@@ -88,10 +88,9 @@ export function tests(facts, knownIds, which) {
   const out = [];
   for (const fs of byRel.values()) {
     fs.forEach((a, i) => {
-      for (let step = 1; step < fs.length; step++) {
-        const b = fs[(i + step) % fs.length];
-        if (first(b.object) !== first(a.object) && b.subject !== a.subject) { out.push({ a: a.id, b: b.id }); return; }
-      }
+      // the facts after A, then round the end to those before it: every other fact once, A never
+      const b = [...fs.slice(i + 1), ...fs.slice(0, i)].find((x) => first(x.object) !== first(a.object) && x.subject !== a.subject);
+      if (b) out.push({ a: a.id, b: b.id });
     });
   }
   return out;
