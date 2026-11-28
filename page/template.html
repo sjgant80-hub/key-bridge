@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Key-Bridge</title>
+<meta name="description" content="One small AI hands another what it knows, with no words and no training: tested, not assumed. Every number is a sealed receipt you can re-derive in your browser.">
+<meta name="theme-color" content="#02070c">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+/*HOUSE_CSS*/
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <canvas id="crystal" role="img" aria-label="A crystal of 32 faces. Each lit face is one of this build's claims: cyan when it passed, red when it failed, gold while it is still being sealed."></canvas>
+  <div class="hero-shade"></div>
+  <div class="wrap">
+    <p class="eyebrow">AI Native Solutions · The Key-Bridge</p>
+    <h1>Can one AI hand another what it knows, <em>without words?</em></h1>
+    <p class="sub">That is the question. It is not answered yet. The six tests were written down first, and no model has been run.</p>
+    <div class="cta"><a class="btn primary" href="#claims">See the six tests →</a><a class="btn ghost" href="#how">How it works</a></div>
+  </div>
+  <p class="facet" id="facet" aria-live="polite">Sealing now.</p>
+</header>
+
+<section class="pad" id="plain">
+  <div class="wrap">
+    <p class="kline reveal">In plain words</p>
+    <h2 class="claim reveal">Two AIs that never met. <b>One simple map between them.</b></h2>
+    <div class="acts">
+      <div class="act reveal"><div class="n">WHAT IT IS</div><p>A test. Two small AIs were trained apart. We work out a simple map from one to the other. Then one hands the other a fact, as a pattern inside it, with no words.</p></div>
+      <div class="act reveal"><div class="n">WHAT IS PROVED</div><p>Nothing yet. The six tests and their pass marks are written down. The run comes next. A test that fails will stay here, in red.</p></div>
+      <div class="act reveal"><div class="n">START HERE</div><p>Read the six tests below. When the run lands, press “Judge it again” and your own browser will rule on each one.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad alt" id="result">
+  <div class="wrap">
+    <p class="kline reveal">The result</p>
+    <h2 class="claim reveal">What was measured. <b>Every number worked out again here.</b></h2>
+    <div class="stats" id="receipts">Sealing now.</div>
+  </div>
+</section>
+
+<section class="pad" id="claims">
+  <div class="wrap">
+    <p class="kline reveal">The six tests, written down first</p>
+    <h2 class="claim reveal">The pass marks were fixed <b>before any AI was run.</b></h2>
+    <div class="stack reveal" id="claimStack">Sealing now.</div>
+    <details class="honest reveal"><summary>Each test and its pass mark, word for word</summary><div class="in" id="bars"></div></details>
+  </div>
+</section>
+
+<section class="pad alt" id="how">
+  <div class="wrap">
+    <p class="kline reveal">How it works</p>
+    <h2 class="claim reveal">Fit a map. <b>Then hand a fact across.</b></h2>
+    <div class="stack reveal">
+      <div class="srow"><div class="d">01</div><div class="nm"><b>Two AIs read the same fact</b><span>Each reads a short line, such as “The capital city of France is”. Inside each, the word “France” leaves a pattern. We call it the key.</span></div></div>
+      <div class="srow"><div class="d">02</div><div class="nm"><b>Work out the map</b><span>From facts both AIs get right, plain sums find one map from the first AI’s keys to the second’s. Nothing is trained. No AI is changed.</span></div></div>
+      <div class="srow"><div class="d">03</div><div class="nm"><b>Hand a key across</b><span>The second AI reads about Canada. We swap in the first AI’s key for France, passed through the map.</span></div></div>
+      <div class="srow"><div class="d">04</div><div class="nm"><b>See what it says</b><span>If the second AI now answers “Paris”, the fact crossed. If it still says “Ottawa”, it did not.</span></div></div>
+      <div class="srow"><div class="d">05</div><div class="nm"><b>Try to fool the test</b><span>The same swap is made with a scrambled map. If that also works, the test proves nothing, and the claim fails.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad proof" id="glass">
+  <div class="wrap">
+    <h2 class="hl reveal"><span class="a">Don't trust us.</span><br><span class="b">Judge it again.</span></h2>
+    <p class="sub2 reveal">Your browser reads the recorded run and rules on every test with the same code we use.</p>
+    <div class="glass reveal" style="text-align:left"><h3>Judge the run in this tab</h3><div class="row"><button id="rejudge" class="btn primary" type="button">Judge it again</button></div><p class="out" id="rejudgeOut" aria-live="polite">Press the button.</p></div>
+    <details class="honest reveal"><summary>What this does and does not claim</summary><div class="in">
+      <p><b>Nothing is claimed early.</b> A test with no run behind it says “sealing now”. A failed test stays on this page, in red.</p>
+      <p><b>Three small AIs, one laptop.</b> A pair that fails here says nothing of other pairs. A pair that passes says nothing of bigger AIs.</p>
+      <p><b>One kind of fact.</b> One key, at one place, for simple facts. Not ideas, not long text.</p>
+      <p><b>The idea has a source we have not read.</b> The plan for this build calls it “Plato’s Key”. We could not find the paper. So none of its numbers is used here, and nothing here is set beside it.</p>
+      <p><b>Others report mixed results.</b> Some pairs of AIs line up under a simple map. Some do not. That is why this is a test.</p></div></details>
+    <details class="honest reveal"><summary>What it would be for, and for whom</summary><div class="in">
+      <p><b>If it passes.</b> A small AI that knows your trade could pass a fact to a general AI with no retraining. A new AI could join the others in an afternoon.</p>
+      <p><b>If it fails.</b> Nothing is built on it. We publish the failed test and say what we learned.</p>
+      <p><b>For the technology lead.</b> Open code, three small AIs, one laptop. Every count can be worked out again.</p>
+      <p><b>The facts used.</b> A public set of 11,089 simple facts, by Hernandez and others, under the MIT licence. Each file is pinned by its fingerprint.</p>
+      <p>Supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a>; support is agreed per deployment, in each deployment's agreement.</p></div></details>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap frow">
+    <div><div class="brand">The Key-Bridge</div><div class="fnote">Built by Kar · MIT licence (holder Simon Gant) · supplied by <a href="https://www.ai-nativesolutions.com">AI Native Solutions</a><br>Powered by the Konomi architecture, created by Thomas Frumkin.</div></div>
+    <div class="taglist"><span>›</span> AI you own. Proof you can run again.<br><span>›</span> Checked, or thrown away. Shown either way.</div>
+  </div>
+</footer>
+<script type="module">
+/*KERNELS*/
+
+/*APP*/
+</script>
+</body>
+</html>

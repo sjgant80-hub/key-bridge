@@ -1,0 +1,185 @@
+{
+  "genome": "1",
+  "name": "key-bridge",
+  "kind": "repo",
+  "purpose": "A test of whether one small AI can hand another what it knows with no words and no training: a closed-form map between their inner states, checked on held-out facts. Its six claims were registered before any model was run; a failed claim stays on its page.",
+  "lane": {
+    "id": "key-bridge-claims",
+    "accepts": "a recorded run: one row of counts for each donor and recipient pair, and the integrity counts",
+    "refuses": "anything that is not such a run, or a run with a pair that is not whole"
+  },
+  "interface": {
+    "in": "{\"pairs\":[{\"donor\":\"model-a\",\"recipient\":\"model-b\",\"family\":\"independent\",\"n\":100,\"cross\":40,\"shuffled\":0,\"native\":60,\"kept\":{\"was\":60,\"still\":58}},{\"donor\":\"model-b\",\"recipient\":\"model-a\",\"family\":\"independent\",\"n\":100,\"cross\":30,\"shuffled\":0,\"native\":60,\"kept\":{\"was\":60,\"still\":58}},{\"donor\":\"model-a-tuned\",\"recipient\":\"model-a\",\"family\":\"same\",\"n\":100,\"cross\":55,\"shuffled\":0,\"native\":60,\"kept\":{\"was\":60,\"still\":58}}],\"integrity\":{\"evalSubjectsInFit\":0,\"evalSubjectsInTune\":0,\"weightFilesChanged\":0}}",
+    "out": "verified when every claim passes on the run; unverified when any fails; refused when part of the run is missing"
+  },
+  "judge": {
+    "what": "a run is verified only when every pre-registered claim passes on it",
+    "run": "node genome/judge.mjs",
+    "cases": {
+      "good": {
+        "pairs": [
+          {
+            "donor": "model-a",
+            "recipient": "model-b",
+            "family": "independent",
+            "n": 100,
+            "cross": 40,
+            "shuffled": 0,
+            "native": 60,
+            "kept": {
+              "was": 60,
+              "still": 58
+            }
+          },
+          {
+            "donor": "model-b",
+            "recipient": "model-a",
+            "family": "independent",
+            "n": 100,
+            "cross": 30,
+            "shuffled": 0,
+            "native": 60,
+            "kept": {
+              "was": 60,
+              "still": 58
+            }
+          },
+          {
+            "donor": "model-a-tuned",
+            "recipient": "model-a",
+            "family": "same",
+            "n": 100,
+            "cross": 55,
+            "shuffled": 0,
+            "native": 60,
+            "kept": {
+              "was": 60,
+              "still": 58
+            }
+          }
+        ],
+        "integrity": {
+          "evalSubjectsInFit": 0,
+          "evalSubjectsInTune": 0,
+          "weightFilesChanged": 0
+        }
+      },
+      "bad": {
+        "pairs": [
+          {
+            "donor": "model-a",
+            "recipient": "model-b",
+            "family": "independent",
+            "n": 100,
+            "cross": 40,
+            "shuffled": 0,
+            "native": 60,
+            "kept": {
+              "was": 60,
+              "still": 58
+            }
+          },
+          {
+            "donor": "model-b",
+            "recipient": "model-a",
+            "family": "independent",
+            "n": 100,
+            "cross": 10,
+            "shuffled": 0,
+            "native": 60,
+            "kept": {
+              "was": 60,
+              "still": 58
+            }
+          },
+          {
+            "donor": "model-a-tuned",
+            "recipient": "model-a",
+            "family": "same",
+            "n": 100,
+            "cross": 55,
+            "shuffled": 0,
+            "native": 60,
+            "kept": {
+              "was": 60,
+              "still": 58
+            }
+          }
+        ],
+        "integrity": {
+          "evalSubjectsInFit": 0,
+          "evalSubjectsInTune": 0,
+          "weightFilesChanged": 0
+        }
+      }
+    }
+  },
+  "boundary": {
+    "run": "node genome/lane.mjs",
+    "inLane": {
+      "pairs": [
+        {
+          "donor": "model-a",
+          "recipient": "model-b",
+          "family": "independent",
+          "n": 100,
+          "cross": 40,
+          "shuffled": 0,
+          "native": 60,
+          "kept": {
+            "was": 60,
+            "still": 58
+          }
+        },
+        {
+          "donor": "model-b",
+          "recipient": "model-a",
+          "family": "independent",
+          "n": 100,
+          "cross": 30,
+          "shuffled": 0,
+          "native": 60,
+          "kept": {
+            "was": 60,
+            "still": 58
+          }
+        },
+        {
+          "donor": "model-a-tuned",
+          "recipient": "model-a",
+          "family": "same",
+          "n": 100,
+          "cross": 55,
+          "shuffled": 0,
+          "native": 60,
+          "kept": {
+            "was": 60,
+            "still": 58
+          }
+        }
+      ],
+      "integrity": {
+        "evalSubjectsInFit": 0,
+        "evalSubjectsInTune": 0,
+        "weightFilesChanged": 0
+      }
+    },
+    "outOfLane": {
+      "topping": "cheese"
+    },
+    "escalate": "kar"
+  },
+  "health": {
+    "run": "node genome/health.mjs"
+  },
+  "tombstone": {
+    "apply": "node genome/tombstone.mjs apply",
+    "restore": "node genome/tombstone.mjs restore"
+  },
+  "provenance": {
+    "repo": "sjgant80-hub/key-bridge",
+    "by": "Kar, for Simon Gant",
+    "born": "2026-11-27",
+    "grownFrom": "sjgant80-hub/house-standard"
+  }
+}
