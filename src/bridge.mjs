@@ -9,7 +9,8 @@
 //   norm(s) first(s) the reading: lower case, punctuation to spaces, one space between words; the first word
 //   part(subject)    'fit' | 'tune' | 'eval', from a hash of the subject alone: the same for every model and every pair,
 //                    and the same for a subject that appears in several relations
-//   pool(relations)  → the facts that can be asked, in a fixed order: [{ id, relation, subject, object, prompt, part }]
+//   pool(relations)  → the facts that can be asked, in a fixed order: [{ id, relation, subject, object, prompt, upto, part }]
+//                    (upto: the prompt up to the end of the subject)
 //   known(facts, outputs) → the ids a model answered right when asked plainly
 //   tests(facts, known, which) → [{ a, b }]: each known fact A of that part, with the next known fact B of the same
 //                    relation (in pool order, round the end) whose answer and subject both differ from A's
@@ -60,7 +61,9 @@ export function pool(relations) {
       const subject = str(get(s, 'subject')).trim(), object = str(get(s, 'object')).trim();
       if (subject === '' || first(object) === '' || seen.has(`${rel}\u0000${subject}`)) return;
       seen.add(`${rel}\u0000${subject}`);
-      out.push({ id: `${rel}#${i}`, relation: rel, subject, object, prompt: template.replace('{}', subject), part: part(subject) });
+      const [before, after] = template.split('{}');
+      // upto: the prompt to the end of the subject, so the harness finds the subject's last token without searching
+      out.push({ id: `${rel}#${i}`, relation: rel, subject, object, prompt: before + subject + after, upto: before + subject, part: part(subject) });
     });
   }
   return out;

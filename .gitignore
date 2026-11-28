@@ -1,2 +1,4 @@
 node_modules/
 .witness/
+bench/cache/
+__pycache__/

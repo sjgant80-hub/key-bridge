@@ -46,6 +46,10 @@ test('pool: the facts of the twelve relations, asked with the first template, in
     ['factual/country_capital_city.json#2', 'The capital city of Peru is', 'Lima'],
   ], 'in the order of RELATIONS, then of the samples');
   assert.ok(p.every((f) => f.part === B.part(f.subject)));
+  assert.deepEqual(p.map((f) => f.upto), ['Acme', 'Initech', 'The capital city of France', 'The capital city of Japan', 'The capital city of Peru']);
+  assert.ok(p.every((f) => f.prompt.startsWith(f.upto) && f.upto.endsWith(f.subject)));
+  assert.equal(B.pool({ 'factual/company_hq.json': rel('The {} of {}', [['A', 'b']]) }).length, 0);
+  assert.deepEqual(B.pool({ 'factual/company_hq.json': rel('Of the {} firm', [['The', 'b']]) }).map((f) => [f.prompt, f.upto]), [['Of the The firm', 'Of the The']], 'the end of the subject is where the template puts it, not where its words first appear');
   assert.deepEqual(B.pool({ 'factual/other.json': rel('{} x', [['A', 'b']]) }), [], 'a relation not chosen is not asked');
   // a template with no place, or two places, for the subject is not used; bad samples are passed over
   assert.deepEqual(B.pool(R({ 'factual/company_hq.json': rel('{} and {} again', [['A', 'b']]) })).length, 3);
