@@ -37,6 +37,38 @@ build measures its own models on its own bench.
 - **Held out by subject.** Every subject is put in one of three sets by a fixed rule on its name alone: fit, tune,
   or held-out. A map is fitted on the first, the layer is chosen on the second, and every claim is ruled on the third.
 
+### Counting notes added on 28 November 2026, before any model was run
+
+Nothing below moves a pass mark. Each note fixes, in code (`src/bridge.mjs`, tested), a choice the first text left
+open. It is fixed here before any model has been asked anything.
+
+- **The facts asked.** Twelve relations whose answers are short and many: landmark in country, company headquarters,
+  product by company, star constellation, superhero's identity, capital city, currency, largest city, language,
+  city in country, food from country, band's lead singer. 2,634 facts. Each is asked with its relation's first
+  template. Relations with only a handful of different answers (continent, sport, instrument) are left out, because
+  there a right answer can come by chance.
+- **The models and pairs.** Llama 3.2 1B Instruct and Qwen2.5 0.5B Instruct (the independent pair), and the Qwen
+  model with its legal-reading fine-tune merged in (the same-family pair, the fine-tune made for slm-suite). Each pair
+  is run in both directions: four pairs.
+- **The parts.** By a hash of the subject's name (FNV-1a, 32 bits): 60 in 100 fit, 10 tune, 30 held out. A subject
+  that appears in two relations is in one part for both. On this data: 1,555 facts fit, 262 tune, 817 held out.
+- **Known.** A model knows a fact when, asked the prompt plainly, the first word of its answer (6 tokens at most,
+  greedy) is the first word of the answer on file, read in lower case with punctuation as spaces. A pair is tested
+  only on facts both its models know.
+- **A test.** Each known held-out fact A is paired with the next known fact B of the same relation (in a fixed
+  order, round the end) whose answer and subject both differ from A's. The donor's key for A, mapped, is put in
+  place of the recipient's key for B, at the last token of B's subject, and the recipient answers B's prompt.
+  "The donor-subject's answer" means the first word of A's answer.
+- **The key and the layer.** The key is the model's inner state after a layer, at the last token of the subject.
+  Each model's layer is chosen on the tune part, by putting its own key for A in place of its key for B (no bridge):
+  the layer where that gives A's answer most often, of every second layer from the first to the one before the
+  last; of equals, the lower.
+- **The map's width.** Fitted on the fit part (centre, reduce each side to the same width, rotate, scale, shift).
+  The width is chosen on the tune part from 32, 64, 128 and 256, by the crossing; of equals, the smaller.
+- **The scrambled map.** The same fit with each donor key paired with another fact's recipient key.
+- **Kept (B4).** The recipient's own held-out facts in the tests: the donor's key for the SAME subject, mapped, put in
+  place of the recipient's key; kept when the recipient still gives its own answer.
+
 ## The claims
 
 **B1 · The crossing works.** Between the two independently trained models, in each direction: the recipient gives the donor-subject's answer in at least 25% of the held-out tests, and at least 5 times as often as it does through a scrambled map.
