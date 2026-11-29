@@ -1,0 +1,14 @@
+{
+ "v": "key-bridge-seal/2",
+ "note": "every file that can change a result, frozen before the sealed run",
+ "files": {
+  "src/bridge.mjs": "5f97d626d9d6710ca44734932297ae4b5b0aae8e7f70b56b417b8c1daef39e61",
+  "src/claims.mjs": "c139979c244aa9edce50daff58e6d4f1185abb90437ab1f754d138e7f5dda5fa",
+  "src/plan.mjs": "4336a752931de93bbe95d206432c1fa2b942326dcdcdf0bb056b8afc24adc02e",
+  "CLAIMS.md": "6be275dfab80bb113dad86893ee88836226771417b2a61b08a6fa78c55ba73ec",
+  "bench/kb.mjs": "4d2e5afea624d289cfc71339df63bd0ff1af6d88bf68b3a975797068d538aad2",
+  "bench/kb.py": "6bed0c5715310dc276c313288296a611e5206b843a7a78eeb19919156e303583",
+  "bench/models.mjs": "98a5cdb5e8291046eb80cf624afa8dfe91148956361c06d8f478ea0abf9b36be",
+  "data/raw-manifest.json": "b1c59b3833510daa6dd3274805dfc89135ce70bb1c1e1aed8e3304851b741625"
+ }
+}

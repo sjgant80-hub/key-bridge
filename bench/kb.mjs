@@ -14,12 +14,21 @@ import { fileURLToPath } from 'node:url';
 import B from '../src/bridge.mjs';
 import P from '../src/plan.mjs';
 import { MODELS, PAIRS } from './models.mjs';
+import { check as sealCheck } from '../scripts/seal.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), raw = process.argv[2];
 if (!raw) { console.error('usage: node bench/kb.mjs <the folder holding the fact set>'); process.exit(2); }
 const SMOKE = Number(process.env.KB_SMOKE) > 0 ? Number(process.env.KB_SMOKE) : 0;
 const PY = process.env.KB_PYTHON || 'C:/Users/sjgan/.si-didy/slm/venv/Scripts/python.exe';
-const DIR = join(ROOT, 'bench', 'cache', SMOKE ? 'kb-smoke' : 'kb'); mkdirSync(DIR, { recursive: true });
+// a measured run starts only on a whole seal, and its cache is the seal's own: work made under another seal is never reused
+let SEAL = null;
+if (!SMOKE) {
+  const s = sealCheck(ROOT), bad = [...s.changed.map((f) => `changed after the seal: ${f}`), ...s.missing.map((f) => `not in the seal: ${f}`)];
+  if (!s.exists) { console.error('no SEAL.json: make the seal (node scripts/seal.mjs) and commit it before the measured run'); process.exit(3); }
+  if (bad.length) { console.error(['the seal is not whole:', ...bad].join('; ')); process.exit(3); }
+  SEAL = s.hash;
+}
+const DIR = join(ROOT, 'bench', 'cache', SMOKE ? 'kb-smoke' : `kb-${SEAL.slice(0, 12)}`); mkdirSync(DIR, { recursive: true });
 const at = (f) => join(DIR, f), json = (f) => JSON.parse(readFileSync(f, 'utf8')), put = (f, x) => writeFileSync(f, JSON.stringify(x));
 const say = (s) => console.log(`[${new Date().toISOString().slice(11, 19)}] ${s}`);
 
@@ -86,7 +95,7 @@ for (const pair of PAIRS) {
   say(`${tag}: width ${w.width}; ${JSON.stringify(B.tally(r, byId))}`);
 }
 // 4 the run
-const run = { v: 'key-bridge-run/1', smoke: SMOKE || null, facts: facts.length, known: Object.fromEntries(Object.entries(knownBy).map(([k, s]) => [k, s.size])), choices,
+const run = { v: 'key-bridge-run/1', seal: SEAL, smoke: SMOKE || null, facts: facts.length, known: Object.fromEntries(Object.entries(knownBy).map(([k, s]) => [k, s.size])), choices,
   pairs: rows.map(({ donor, recipient, family, n, cross, shuffled, native, kept }) => ({ donor, recipient, family, n, cross, shuffled, native, kept })), knownBoth: Object.fromEntries(rows.map((r) => [`${r.donor}--${r.recipient}`, r.knownBoth])),
   integrity: B.integrity(facts, used, P.weights(outputs)) };
 const target = SMOKE ? at('run.json') : join(ROOT, 'data', 'run.json');

@@ -69,6 +69,19 @@ open. It is fixed here before any model has been asked anything.
 - **Kept (B4).** The recipient's own held-out facts in the tests: the donor's key for the SAME subject, mapped, put in
   place of the recipient's key; kept when the recipient still gives its own answer.
 
+### Notes added on 29 November 2026, after a smoke test and before the measured run
+
+Nothing below moves a pass mark. A smoke test (10 facts a part, never a claim) ran the whole chain once.
+
+- **The seal.** It freezes every file that can change a result: the kernels (`src/`), this file, the run's own hands
+  (`bench/kb.mjs`, `bench/kb.py`), the models it loads (`bench/models.mjs`) and the fact set (`data/raw-manifest.json`).
+  The first seal script froze only the first two. A measured run will not start unless the seal is whole, its work
+  is kept under the seal's own hash so nothing made under another seal is reused, and the run records that hash.
+- **A layer where no key carries.** When a model's own key gives A's answer in none of the tune tests at any layer,
+  the rule above still names a layer (of equals, the lower: the first). The run's counts show it. B3 asks that the
+  recipient's own key gives A's answer at least once in the held-out tests; if it never does, B3 fails for that pair.
+  The smoke test showed zeros at every layer for both Qwen 0.5B models, on 2 or 3 tests a layer.
+
 ## The claims
 
 **B1 · The crossing works.** Between the two independently trained models, in each direction: the recipient gives the donor-subject's answer in at least 25% of the held-out tests, and at least 5 times as often as it does through a scrambled map.
