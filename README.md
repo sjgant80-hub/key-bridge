@@ -22,8 +22,15 @@ second, and see whether the second now gives the first one's answer.
   1,555 facts fit the map, 262 tune it, 817 are held out), how a test is paired, how an answer is read, and how the
   layer and the map's width are chosen ([src/bridge.mjs](src/bridge.mjs), [src/plan.mjs](src/plan.mjs), and the
   dated notes in [CLAIMS.md](CLAIMS.md)). The model side ([bench/kb.py](bench/kb.py)) only runs models and fits the
-  map; on made-up numbers with a hidden rotation it recovers it to 6e-15.
-- **Not run yet:** no model has been run for this build. No result exists.
+  map. The map is checked with no model loaded by [bench/fit-check.py](bench/fit-check.py): 7 checks on made-up keys
+  whose true map is known, and it caught 9 of 10 changes made to it on purpose (the tenth changes nothing the map
+  can see).
+- **A smoke test, 29 November 2026 (never a claim):** 10 facts a part, three models. It ran from end to end, and no
+  weight file changed. It was too small to fit any map (2 or 3 facts both models knew; the narrowest map needs more
+  than 32), so nothing crossed. Llama 3.2 1B's own key gave the other subject's answer 5 times in 6 at layers 5 and
+  7. Both Qwen 0.5B models: 0 at every layer (2 or 3 tests a layer). Their answers changed, but not to the other
+  subject's. If the full run shows the same, B3 fails for them, by its own rule.
+- **Not run yet:** the full run. No result exists.
 - **Not read:** the plan for this build calls the idea "Plato's Key". The paper was not found, so none of its
   numbers is used and nothing here is compared with it.
 
