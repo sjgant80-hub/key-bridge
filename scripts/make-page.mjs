@@ -15,7 +15,7 @@ export const KERNELS = [
   ['CRYSTAL', 'vendor/house/crystal.js'], ['HOUSE', 'vendor/house/house.js'], ['CLAIMS', 'src/claims.mjs'],
 ];
 // what bake() writes into the page: these ids, and every data-bind
-export const BAKED = ['facet', 'receipts', 'claimStack', 'bars'];
+export const BAKED = ['facet', 'receipts', 'claimStack', 'bars', 'subLine', 'provedLine', 'startLine', 'readLine', 'readMore', 'readKin', 'readKept'];
 const LF = (s) => s.split('\r\n').join('\n');
 const nsOf = (spec, from) => {
   const name = spec.split('/').pop();

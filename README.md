@@ -8,7 +8,8 @@ second, and see whether the second now gives the first one's answer.
 
 | | |
 | --- | --- |
-| **sealing now** | nothing is measured yet: the six claims and their pass marks were written down first ([CLAIMS.md](CLAIMS.md)) |
+| **3 of 6** | claims passed in the sealed run (29 November 2026). B1, B3 and B4 failed and stay in red ([the run](data/run.json)) |
+| **15 of 149** | at best, between the two models trained apart: Llama 3.2 1B's key crossed into Qwen 0.5B in 15 of 149 tests (the bar was 25%). The other way, 0 of 149 |
 | **6** | claims, each ruled on by code from the recorded run |
 | **104 / 104** | planted bugs caught in the gated code: the claims, the rules of the run, the job plans and the genome cell ([the record](data/gates.json)) |
 | **11,089** | public facts the test draws on, each file pinned by its fingerprint ([the manifest](data/raw-manifest.json)) |
@@ -29,8 +30,34 @@ second, and see whether the second now gives the first one's answer.
   weight file changed. It was too small to fit any map (2 or 3 facts both models knew; the narrowest map needs more
   than 32), so nothing crossed. Llama 3.2 1B's own key gave the other subject's answer 5 times in 6 at layers 5 and
   7. Both Qwen 0.5B models: 0 at every layer (2 or 3 tests a layer). Their answers changed, but not to the other
-  subject's. If the full run shows the same, B3 fails for them, by its own rule.
-- **Not run yet:** the full run. No result exists.
+  subject's. If the full run shows the same, B3 fails for them, by its own rule. (It did not: with more tests, both
+  Qwen models' own keys carried, 18 and 19 times at their best layer.)
+- **The sealed run, 29 November 2026 (13:42 to 20:07, one laptop, seal `2e30774a76ce`):** 2,634 facts. Llama 3.2 1B
+  knew 1,241, Qwen 0.5B 543, its legal fine-tune 492. Layers chosen on the tune part: 7, 5 and 5. Every held-out test's
+  four answers are in [data/rows/](data/rows/).
+
+  | donor → recipient | tests | crossed | scrambled map | own key | answers kept |
+  | --- | --- | --- | --- | --- | --- |
+  | Llama 3.2 1B → Qwen 0.5B | 149 | 15 | 0 | 41 | 101 |
+  | Qwen 0.5B → Llama 3.2 1B | 149 | 0 | 1 | 65 | 96 |
+  | Qwen 0.5B → its legal fine-tune | 123 | 25 | 1 | 35 | 103 |
+  | the legal fine-tune → Qwen 0.5B | 123 | 27 | 0 | 36 | 102 |
+
+  - **B1 failed:** the crossing between independent models is real one way (15 against 0 through a scrambled map) but
+    far under the bar of 25%, and the other way nothing crossed.
+  - **Why nothing crossed from Qwen to Llama:** the fitted map's scale was 0.0041, so it shrank every key to almost
+    Llama's average key. Fitted both ways at the same width, the two scales multiply to between 0.016 and 0.028 (a
+    perfect fit would give 1), so the two models' keys barely line up under this map. For Qwen and its own fine-tune
+    they multiply to 0.99 or more.
+  - **B2 passed:** a map fitted on wrongly paired facts carried at most 1 test in 123.
+  - **B3 failed:** 15 crossed against 41 with Qwen's own key, and 0 against 65 the other way.
+  - **B4 failed:** even for the same subject, a key passed through the map kept only 64% to 84% of the answers the
+    recipient already had right (the bar was 90%).
+  - **B5 passed:** within one family the fact crossed 20.3% and 22.0% of the time, against 10.1% at best between
+    independent models.
+  - **B6 passed:** no held-out subject was used to fit a map or choose a layer, and no weight file changed.
+  - **What it means:** under this map, two small models trained apart cannot hand each other a fact. A model and its
+    own fine-tune can, about 7 times in 10 as often as with the recipient's own key. Nothing is built on the crossing.
 - **Not read:** the plan for this build calls the idea "Plato's Key". The paper was not found, so none of its
   numbers is used and nothing here is compared with it.
 

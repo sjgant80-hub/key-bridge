@@ -1,0 +1,255 @@
+{
+ "v": "key-bridge-run/1",
+ "seal": "2e30774a76ce2beebc4ada1498ae98f81e18c9b8e76bce74547bd248b0cc3cc4",
+ "smoke": null,
+ "facts": 2634,
+ "known": {
+  "llama-3.2-1b": 1241,
+  "qwen-2.5-0.5b": 543,
+  "qwen-2.5-0.5b-legal": 492
+ },
+ "choices": {
+  "layers": {
+   "llama-3.2-1b": {
+    "layer": 7,
+    "counts": {
+     "1": 15,
+     "3": 38,
+     "5": 46,
+     "7": 47,
+     "9": 38,
+     "11": 8,
+     "13": 5,
+     "15": 0
+    }
+   },
+   "qwen-2.5-0.5b": {
+    "layer": 5,
+    "counts": {
+     "1": 3,
+     "3": 16,
+     "5": 18,
+     "7": 16,
+     "9": 16,
+     "11": 15,
+     "13": 16,
+     "15": 16,
+     "17": 17,
+     "19": 10,
+     "21": 2,
+     "23": 0
+    }
+   },
+   "qwen-2.5-0.5b-legal": {
+    "layer": 5,
+    "counts": {
+     "1": 4,
+     "3": 14,
+     "5": 19,
+     "7": 19,
+     "9": 16,
+     "11": 14,
+     "13": 13,
+     "15": 13,
+     "17": 13,
+     "19": 5,
+     "21": 3,
+     "23": 0
+    }
+   }
+  },
+  "widths": {
+   "llama-3.2-1b--qwen-2.5-0.5b": {
+    "width": 256,
+    "counts": {
+     "32": 3,
+     "64": 4,
+     "128": 5,
+     "256": 7
+    },
+    "maps": {
+     "w32": {
+      "n": 283,
+      "width": 32,
+      "scale": 3.8095379561387834
+     },
+     "w64": {
+      "n": 283,
+      "width": 64,
+      "scale": 3.633175499090227
+     },
+     "w128": {
+      "n": 283,
+      "width": 128,
+      "scale": 3.6133082715092093
+     },
+     "w256": {
+      "n": 283,
+      "width": 256,
+      "scale": 3.752982381542915
+     }
+    }
+   },
+   "qwen-2.5-0.5b--llama-3.2-1b": {
+    "width": 32,
+    "counts": {
+     "32": 2,
+     "64": 2,
+     "128": 2,
+     "256": 2
+    },
+    "maps": {
+     "w32": {
+      "n": 283,
+      "width": 32,
+      "scale": 0.004130795398276655
+     },
+     "w64": {
+      "n": 283,
+      "width": 64,
+      "scale": 0.005083797820739971
+     },
+     "w128": {
+      "n": 283,
+      "width": 128,
+      "scale": 0.00629332055281591
+     },
+     "w256": {
+      "n": 283,
+      "width": 256,
+      "scale": 0.007508675071426507
+     }
+    }
+   },
+   "qwen-2.5-0.5b--qwen-2.5-0.5b-legal": {
+    "width": 128,
+    "counts": {
+     "32": 6,
+     "64": 9,
+     "128": 10,
+     "256": 0
+    },
+    "maps": {
+     "w32": {
+      "n": 219,
+      "width": 32,
+      "scale": 0.9853389738064378
+     },
+     "w64": {
+      "n": 219,
+      "width": 64,
+      "scale": 0.9846396772867602
+     },
+     "w128": {
+      "n": 219,
+      "width": 128,
+      "scale": 0.9827439167128634
+     },
+     "w256": {
+      "n": 219,
+      "width": 256,
+      "scale": null,
+      "why": "fewer fact pairs than the width"
+     }
+    }
+   },
+   "qwen-2.5-0.5b-legal--qwen-2.5-0.5b": {
+    "width": 128,
+    "counts": {
+     "32": 8,
+     "64": 12,
+     "128": 13,
+     "256": 0
+    },
+    "maps": {
+     "w32": {
+      "n": 219,
+      "width": 32,
+      "scale": 1.0101740965955632
+     },
+     "w64": {
+      "n": 219,
+      "width": 64,
+      "scale": 1.011023695513703
+     },
+     "w128": {
+      "n": 219,
+      "width": 128,
+      "scale": 1.0114952032820241
+     },
+     "w256": {
+      "n": 219,
+      "width": 256,
+      "scale": null,
+      "why": "fewer fact pairs than the width"
+     }
+    }
+   }
+  }
+ },
+ "pairs": [
+  {
+   "donor": "llama-3.2-1b",
+   "recipient": "qwen-2.5-0.5b",
+   "family": "independent",
+   "n": 149,
+   "cross": 15,
+   "shuffled": 0,
+   "native": 41,
+   "kept": {
+    "was": 149,
+    "still": 101
+   }
+  },
+  {
+   "donor": "qwen-2.5-0.5b",
+   "recipient": "llama-3.2-1b",
+   "family": "independent",
+   "n": 149,
+   "cross": 0,
+   "shuffled": 1,
+   "native": 65,
+   "kept": {
+    "was": 149,
+    "still": 96
+   }
+  },
+  {
+   "donor": "qwen-2.5-0.5b",
+   "recipient": "qwen-2.5-0.5b-legal",
+   "family": "same",
+   "n": 123,
+   "cross": 25,
+   "shuffled": 1,
+   "native": 35,
+   "kept": {
+    "was": 123,
+    "still": 103
+   }
+  },
+  {
+   "donor": "qwen-2.5-0.5b-legal",
+   "recipient": "qwen-2.5-0.5b",
+   "family": "same",
+   "n": 123,
+   "cross": 27,
+   "shuffled": 0,
+   "native": 36,
+   "kept": {
+    "was": 123,
+    "still": 102
+   }
+  }
+ ],
+ "knownBoth": {
+  "llama-3.2-1b--qwen-2.5-0.5b": 485,
+  "qwen-2.5-0.5b--llama-3.2-1b": 485,
+  "qwen-2.5-0.5b--qwen-2.5-0.5b-legal": 387,
+  "qwen-2.5-0.5b-legal--qwen-2.5-0.5b": 387
+ },
+ "integrity": {
+  "evalSubjectsInFit": 0,
+  "evalSubjectsInTune": 0,
+  "weightFilesChanged": 0
+ }
+}
